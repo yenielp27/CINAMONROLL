@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Kuromi volando ✨</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    background: black;
+    font-family: Arial, sans-serif;
+}
+
+/* 🌟 Estrellas */
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: white;
+    border-radius: 50%;
+    animation: blink 1.5s infinite alternate;
+}
+
+@keyframes blink {
+    from { opacity: 0.2; }
+    to { opacity: 1; }
+}
+
+/* 🖤 Kuromi */
+#kuromi {
+    position: absolute;
+    bottom: 40px;
+    left: 40px;
+    width: 140px;
+    cursor: pointer;
+    transition: transform 1.5s ease-in-out;
+}
+
+/* ✉️ Carta y mensajes */
+.cuadro {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    width: 320px;
+    text-align: center;
+    font-size: 20px;
+    box-shadow: 0 0 25px rgba(255,255,255,0.8);
+    transition: transform 0.6s ease;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<img id="kuromi" src="kuromi.png" alt="Kuromi volando">
+
+<div id="carta" class="cuadro">📩 Haz clic para abrir</div>
+
+<div id="m1" class="cuadro">🎄✨ Feliz Navidad ✨🎁</div>
+<div id="m2" class="cuadro">💖 Quiero decirte algo especial 💖</div>
+<div id="m3" class="cuadro">🌙 Me haces muy feliz cada día y ......🌙</div>
+<div id="m4" class="cuadro">🖤 BAÑATE FUCHI FUCHIIIIIII 🖤</div>
+
+<script>
+/* 🌟 Crear estrellas */
+for (let i = 0; i < 120; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    star.style.top = Math.random() * innerHeight + 'px';
+    star.style.left = Math.random() * innerWidth + 'px';
+    star.style.animationDuration = (1 + Math.random()) + 's';
+    document.body.appendChild(star);
+}
+
+const kuromi = document.getElementById('kuromi');
+const carta = document.getElementById('carta');
+const mensajes = [
+    document.getElementById('m1'),
+    document.getElementById('m2'),
+    document.getElementById('m3'),
+    document.getElementById('m4')
+];
+
+/* 🖤 Click inicial */
+kuromi.addEventListener('click', () => {
+    kuromi.style.transform = 'translate(220px, -280px) scale(1.15)';
+    setTimeout(() => {
+        carta.style.transform = 'translate(-50%, -50%) scale(1)';
+    }, 900);
+});
+
+/* ✉️ Carta → mensaje 1 */
+carta.addEventListener('click', () => {
+    carta.style.transform = 'translate(-50%, -50%) scale(0)';
+    kuromi.style.transform = 'translate(280px, -320px) rotate(-5deg)';
+    setTimeout(() => {
+        mensajes[0].style.transform = 'translate(-50%, -50%) scale(1)';
+    }, 500);
+});
+
+/* 💌 Mensajes */
+mensajes.forEach((msg, index) => {
+    msg.addEventListener('click', () => {
+        msg.style.transform = 'translate(-50%, -50%) scale(0)';
+
+        const movimientos = [
+            'translate(350px, -380px) rotate(5deg)',
+            'translate(420px, -440px) rotate(-5deg)',
+            // ✨ Movimiento final al centro
+            'translate(calc(50vw - 70px), calc(50vh - 70px)) scale(1.1)'
+        ];
+
+        if (movimientos[index]) {
+            kuromi.style.transform = movimientos[index];
+        }
+
+        if (mensajes[index + 1]) {
+            setTimeout(() => {
+                mensajes[index + 1].style.transform =
+                    'translate(-50%, -50%) scale(1)';
+            }, 600);
+        }
+    });
+});
+</script>
+
+</body>
+</html>
